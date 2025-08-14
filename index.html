@@ -1,0 +1,75 @@
+<!-- CSS combinators are used to define relationships between selectors, allowing you to select elements based on their position relative to others in the DOM.
+There are four main CSS combinators:
+1. Child Combinator (>)
+Syntax: A > B
+Description: Selects all elements B that are direct children of element A.
+Example:
+div > p { color: red; }
+
+2. Descendant Combinator (Space)
+Syntax: A B
+Description: Selects all elements B that are descendants (children, grandchildren, etc.) of element A.
+Example:
+div p { color: blue; }
+
+3. Adjacent Sibling Combinator (+)
+Syntax: A + B
+Description: Selects element B if it immediately follows element A (both having the same parent).
+Example:
+div + p { color: green; }
+
+4. General Sibling Combinator (~)
+Syntax: A ~ B
+Description: Selects all elements B that are siblings of element A and appear after it (not necessarily immediately).
+Example:
+div ~ p { font-weight: bold; } -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-combinators</title>
+    <style>
+        *{
+            background-color: bisque;
+        }
+        .parent>h1{
+            color:rgb(12, 124, 223);
+            background-color: gray;
+        }
+        h1+h2{
+            color: gold;
+            background-color: black;
+        }
+        .child>h2{
+            color: blue;
+            background-color: lightcoral;
+        }
+        .sub-child>h2{
+            color: blueviolet;
+            background-color: rgb(90, 210, 116);
+        }
+        h2~.child1{
+            color: brown;
+            background-color: rgb(27, 163, 200);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <h1 >Tiger</h1>
+        <h2>Lion</h2>
+        <div class="child">
+            <h2>Donkey</h2>
+            <div class="sub-child">
+                <h2>monkey</h2>
+            </div>
+            <div class="child1">
+                <h1>Chimpanjee</h1>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
